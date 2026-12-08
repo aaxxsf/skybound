@@ -1,0 +1,19 @@
+/* style.css */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; font-family: Tahoma, Arial, "Segoe UI", sans-serif; direction: rtl; }
+body { background: #0f172a; color: #fff; }
+#overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; z-index: 10; }
+.screen { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(15,23,42,0.92); z-index: 20; padding: 24px; text-align: center; }
+.screen h1 { font-size: 42px; color: #22d3ee; text-shadow: 0 0 12px rgba(34,211,238,0.4); }
+.screen h2 { font-size: 28px; margin-bottom: 10px; color: #fbbf24; }
+button { padding: 12px 24px; font-size: 18px; cursor: pointer; border: none; border-radius: 10px; background: #22d3ee; color: #000; font-weight: bold; }
+button:disabled { opacity: 0.5; cursor: not-allowed; background: #64748b; }
+#lvl-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 400px; }
+#lvl-list button { flex: 1 1 70px; min-width: 70px; padding: 10px; font-size: 14px; }
+#hud { position: fixed; top: 12px; right: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 30; pointer-events: none; }
+#hud > div { background: rgba(0,0,0,0.45); padding: 6px 12px; border-radius: 8px; pointer-events: auto; text-align: right; }
+#hud button { align-self: flex-end; pointer-events: auto; }
+#joystick { position: fixed; bottom: 20px; left: 20px; width: 90px; height: 90px; background: rgba(255,255,255,0.15); border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); z-index: 30; display: none; }
+#btn-jump { position: fixed; bottom: 20px; right: 20px; width: 80px; height: 80px; font-size: 24px; z-index: 30; display: none; }
+canvas { display: block; }
+@media (pointer: coarse) { #joystick, #btn-jump { display: block; } }
