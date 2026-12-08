@@ -10,7 +10,7 @@
         android:label="SKYBOUND"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        android:theme="@android:style/Theme.Black.NoTitleBar">
         <activity
             android:name=".Main"
             android:exported="true"
