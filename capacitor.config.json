@@ -1,0 +1,6 @@
+{
+  "appId": "com.mahmoud.skybound",
+  "appName": "skybound",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
