@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SKYBOUND – رحلة الجزر الطائرة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="overlay"></div>
+<div id="sc-start" class="screen">
+  <h1>SKYBOUND</h1>
+  <p>رحلة الجزر الطائرة</p>
+  <button onclick="startGame()">ابدأ اللعب</button>
+  <button onclick="openLvls()">اختيار المراحل</button>
+  <button onclick="openSet()">الإعدادات</button>
+</div>
+<div id="sc-lvls" class="screen">
+  <h2>المستويات</h2>
+  <div id="lvl-list"></div>
+  <button onclick="backMenu()">رجوع</button>
+</div>
+<div id="sc-set" class="screen">
+  <h2>الإعدادات</h2>
+  <label><input type="checkbox" id="chk-music" checked> الموسيقى</label>
+  <label><input type="checkbox" id="chk-sfx" checked> المؤثرات الصوتية</label>
+  <button onclick="backMenu()">رجوع</button>
+</div>
+<div id="hud" class="hud">
+  <div id="hud-lvl">المستوى: 1</div>
+  <div id="hud-crys">البلورات: 0/0</div>
+  <div id="hud-pct">التقدم: 0%</div>
+  <button onclick="pauseGame()">مؤقت</button>
+  <div id="joystick"></div>
+  <button id="btn-jump" onclick="if(typeof playerVel!=='undefined'){playerVel.y=7;onGround=false;}">قفز</button>
+</div>
+<div id="sc-pause" class="screen">
+  <h2>مؤقت</h2>
+  <button onclick="resumeGame()">استئناف</button>
+  <button onclick="retry()">إعادة المستوى</button>
+  <button onclick="backMenu()">القائمة الرئيسية</button>
+</div>
+<div id="sc-win" class="screen">
+  <h2>فوز!</h2>
+  <div id="win-crys">البلورات: 0</div>
+  <div id="win-stars">★☆☆</div>
+  <button onclick="nextLvl()">المستوى التالي</button>
+  <button onclick="retry()">إعادة</button>
+  <button onclick="backMenu()">القائمة</button>
+</div>
+<div id="sc-dead" class="screen">
+  <h2>محاولة مرة أخرى</h2>
+  <button onclick="retry()">إعادة المستوى</button>
+  <button onclick="backMenu()">القائمة الرئيسية</button>
+</div>
+<canvas id="gc"></canvas>
+<script src="game.js"></script>
+</body>
+</html>
