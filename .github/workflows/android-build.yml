@@ -33,11 +33,15 @@ jobs:
         run: |
           sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.0"
 
-      - name: Grant execute permission for gradlew
-        run: cd android && chmod +x gradlew
+      - name: Install Gradle
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip -O $HOME/gradle.zip
+          unzip -q $HOME/gradle.zip -d $HOME
+          echo "GRADLE_HOME=$HOME/gradle-8.5" >> $GITHUB_ENV
+          echo "$HOME/gradle-8.5/bin" >> $GITHUB_PATH
 
       - name: Build Debug APK
-        run: cd android && ./gradlew assembleDebug
+        run: cd android && gradle assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
